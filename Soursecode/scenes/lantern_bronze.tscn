@@ -1,0 +1,168 @@
+[gd_scene load_steps=37 format=3 uid="uid://boo0i6dnvtdji"]
+
+[ext_resource type="Script" uid="uid://uot2g0a4dux8" path="res://skripts/lantern.gd" id="1_icdcr"]
+[ext_resource type="Texture2D" uid="uid://bwkt7xy2ul4qg" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_004.png" id="2_glqlq"]
+[ext_resource type="Texture2D" uid="uid://bypvh15plryx0" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_005.png" id="3_mbpgl"]
+[ext_resource type="Texture2D" uid="uid://clw3e82fgcpb1" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_006.png" id="4_kmcyj"]
+[ext_resource type="Texture2D" uid="uid://ds18ob2lvigj7" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_007.png" id="5_pusfs"]
+[ext_resource type="Texture2D" uid="uid://bvev7e6m4a8i2" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_008.png" id="6_46e4s"]
+[ext_resource type="Texture2D" uid="uid://drm6jaa6o8jih" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_009.png" id="7_h5gby"]
+[ext_resource type="Texture2D" uid="uid://c8g3s0hyvt7hv" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_010.png" id="8_qaf6d"]
+[ext_resource type="Texture2D" uid="uid://dy8bydrgcdfg" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_011.png" id="9_ccarb"]
+[ext_resource type="Texture2D" uid="uid://bhqw2x8rbaaac" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_012.png" id="10_w343f"]
+[ext_resource type="Texture2D" uid="uid://dr6sbi3odwfwj" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_013.png" id="11_0mjpd"]
+[ext_resource type="Texture2D" uid="uid://ctcfgryx8kc6y" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_014.png" id="12_wg15j"]
+[ext_resource type="Texture2D" uid="uid://bcafl6l4rm304" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_015.png" id="13_b0513"]
+[ext_resource type="Texture2D" uid="uid://dqcpmxekoi566" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_016.png" id="14_ww2ye"]
+[ext_resource type="Texture2D" uid="uid://c0bh31k7xj1pk" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_017.png" id="15_f6siw"]
+[ext_resource type="Texture2D" uid="uid://b5a1xcjl0j8vl" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_018.png" id="16_n0x6s"]
+[ext_resource type="Texture2D" uid="uid://bru2l1pv7cf2d" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_019.png" id="17_tyxo7"]
+[ext_resource type="Texture2D" uid="uid://doycj28500m3x" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_020.png" id="18_1b5tk"]
+[ext_resource type="Texture2D" uid="uid://lx5md337m08v" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_021.png" id="19_skkfa"]
+[ext_resource type="Texture2D" uid="uid://bnx0oxvvpem5i" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_022.png" id="20_v6f1s"]
+[ext_resource type="Texture2D" uid="uid://cr2dfv76msgyc" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_023.png" id="21_ae2bn"]
+[ext_resource type="Texture2D" uid="uid://dhaj7k4i73xpo" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_024.png" id="22_epuui"]
+[ext_resource type="Texture2D" uid="uid://u4un0r30dhg1" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_025.png" id="23_24f12"]
+[ext_resource type="Texture2D" uid="uid://b4kckkvt5e2o1" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_026.png" id="24_pys4k"]
+[ext_resource type="Texture2D" uid="uid://def04imhfok7u" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_027.png" id="25_ih4r1"]
+[ext_resource type="Texture2D" uid="uid://dcsqxnq8stfmv" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_028.png" id="26_0kx53"]
+[ext_resource type="Texture2D" uid="uid://dq0ytunoag571" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_029.png" id="27_tg2gb"]
+[ext_resource type="Texture2D" uid="uid://b7765asyeqyoo" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_030.png" id="28_iodw5"]
+[ext_resource type="Texture2D" uid="uid://cecuw27muqagf" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_031.png" id="29_u7pxg"]
+[ext_resource type="Texture2D" uid="uid://bf5unquaiyule" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_032.png" id="30_lb1fr"]
+[ext_resource type="Texture2D" uid="uid://c2wamsvs3rxci" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_033.png" id="31_hu0ym"]
+[ext_resource type="Texture2D" uid="uid://lyct6nytscob" path="res://assets/textures/details/Lantern/bronze/Lantern 1 - Beonze and Orange_034.png" id="32_t0dpk"]
+[ext_resource type="Texture2D" uid="uid://fg8qlahs5cmu" path="res://assets/textures/details/Lantern/Lamp Posts - Bronze/Lamp Post 2 SHORT.png" id="33_3651t"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cqe2v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_glqlq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mbpgl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kmcyj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_pusfs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_46e4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_h5gby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qaf6d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ccarb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_w343f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_0mjpd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_wg15j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_b0513")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ww2ye")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_f6siw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_n0x6s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_tyxo7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_1b5tk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_skkfa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_v6f1s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_ae2bn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_epuui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_24f12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_pys4k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_ih4r1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_0kx53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_tg2gb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_iodw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_u7pxg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_lb1fr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_hu0ym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_t0dpk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_ortlr"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rpbdr"]
+gradient = SubResource("Gradient_ortlr")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.486239, 0)
+
+[node name="Lantern" type="Node2D"]
+script = ExtResource("1_icdcr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+process_mode = 3
+texture_filter = 1
+position = Vector2(0, -27)
+sprite_frames = SubResource("SpriteFrames_cqe2v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 88)
+texture = ExtResource("33_3651t")
+
+[node name="PointLight2D2" type="PointLight2D" parent="."]
+position = Vector2(0, -21)
+scale = Vector2(1, 0.9375)
+color = Color(0.956135, 0.813935, 0.178435, 1)
+energy = 0.8
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_rpbdr")
+texture_scale = 10.0

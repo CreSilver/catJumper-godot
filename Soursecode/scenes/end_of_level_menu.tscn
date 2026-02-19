@@ -1,0 +1,111 @@
+[gd_scene load_steps=4 format=3 uid="uid://ds0lhnye75yuc"]
+
+[ext_resource type="Script" uid="uid://b80caxp1dul73" path="res://skripts/end_of_level_menu.gd" id="1_lhthg"]
+[ext_resource type="Theme" uid="uid://bvgxdaxpba512" path="res://assets/textures/text/ButtonTheme.tres" id="1_y8qq8"]
+[ext_resource type="Theme" uid="uid://2r8weaibr6nh" path="res://assets/textures/text/panel_thame.tres" id="2_rq3py"]
+
+[node name="end_of_level" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_lhthg")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.141176, 0, 0.121569, 0.654902)
+metadata/_edit_lock_ = true
+
+[node name="Panel" type="Panel" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -271.0
+offset_top = -234.635
+offset_right = 271.0
+offset_bottom = 234.185
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_rq3py")
+
+[node name="Label" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -204.26
+offset_top = 129.03
+offset_right = 317.74
+offset_bottom = 220.03
+grow_horizontal = 2
+scale = Vector2(0.81, 0.81)
+theme_override_font_sizes/font_size = 66
+text = "Level completed"
+horizontal_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="score" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -204.26
+offset_top = 248.82
+offset_right = 317.74
+offset_bottom = 339.82
+grow_horizontal = 2
+scale = Vector2(0.81, 0.81)
+theme_override_font_sizes/font_size = 48
+text = "Your score: "
+horizontal_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="score_best" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -204.26
+offset_top = 307.495
+offset_right = 317.74
+offset_bottom = 398.495
+grow_horizontal = 2
+scale = Vector2(0.81, 0.81)
+theme_override_font_sizes/font_size = 48
+text = "Your best score: "
+horizontal_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Back to menu" type="Button" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.7
+offset_top = 97.23
+offset_right = 59.2998
+offset_bottom = 157.23
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.43, 1.43)
+theme = ExtResource("1_y8qq8")
+text = "Main menu"
+metadata/_edit_lock_ = true
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="UI/Back to menu" to="." method="_on_back_to_menu_pressed"]

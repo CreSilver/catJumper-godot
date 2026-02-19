@@ -1,0 +1,98 @@
+[gd_scene load_steps=4 format=3 uid="uid://cdm5bfm8va0qg"]
+
+[ext_resource type="Script" uid="uid://dv8swgduywqp6" path="res://skripts/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="Theme" uid="uid://2r8weaibr6nh" path="res://assets/textures/text/panel_thame.tres" id="2_kukqi"]
+[ext_resource type="Theme" uid="uid://bvgxdaxpba512" path="res://assets/textures/text/ButtonTheme.tres" id="2_myx47"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 128
+script = ExtResource("1_n87rw")
+
+[node name="UI" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.141176, 0, 0.121569, 0.654902)
+metadata/_edit_lock_ = true
+
+[node name="Panel" type="Panel" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -246.72
+offset_top = -248.825
+offset_right = 246.72
+offset_bottom = 219.995
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_kukqi")
+
+[node name="Resume" type="Button" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -40.0
+offset_right = 95.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_myx47")
+text = "Resume"
+metadata/_edit_lock_ = true
+
+[node name="Back to menu" type="Button" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = 80.0
+offset_right = 95.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_myx47")
+text = "Main menu"
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -201.76
+offset_top = 104.55
+offset_right = 315.24
+offset_bottom = 195.55
+grow_horizontal = 2
+scale = Vector2(0.81, 0.81)
+theme_override_font_sizes/font_size = 66
+text = "Pause menu"
+horizontal_alignment = 1
+metadata/_edit_lock_ = true
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="UI/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="UI/Back to menu" to="." method="_on_back_to_menu_pressed"]

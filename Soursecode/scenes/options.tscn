@@ -1,0 +1,283 @@
+[gd_scene load_steps=12 format=3 uid="uid://cny1flblnsf2q"]
+
+[ext_resource type="Script" uid="uid://blxxekb0bkq68" path="res://skripts/options.gd" id="1_2iy26"]
+[ext_resource type="Shader" uid="uid://b5rljah6e6oww" path="res://shaders/blur.tres" id="1_yjkok"]
+[ext_resource type="Texture2D" uid="uid://bc4k1rxh0yf65" path="res://assets/textures/background/background_03/4.png" id="2_2iy26"]
+[ext_resource type="Theme" uid="uid://bvgxdaxpba512" path="res://assets/textures/text/ButtonTheme.tres" id="4_1sggn"]
+[ext_resource type="Theme" uid="uid://2r8weaibr6nh" path="res://assets/textures/text/panel_thame.tres" id="5_e6vpq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kv8mn"]
+shader = ExtResource("1_yjkok")
+
+[sub_resource type="Animation" id="Animation_2epne"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1231.11, 324.07)]
+}
+
+[sub_resource type="Animation" id="Animation_p0wlc"]
+resource_name = "background_move"
+length = 20.0
+step = 0.0001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10.0333, 20),
+"transitions": PackedFloat32Array(0.5, 1, 2),
+"update": 0,
+"values": [Vector2(1231.11, 324.07), Vector2(-100.83, 324.07), Vector2(1231.11, 324.07)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rif6e"]
+_data = {
+&"RESET": SubResource("Animation_2epne"),
+&"background_move": SubResource("Animation_p0wlc")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1sggn"]
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.258082, 0.258082, 0.258081, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="Theme" id="Theme_uon5e"]
+HSlider/styles/slider = SubResource("StyleBoxFlat_1sggn")
+
+[node name="Options" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2iy26")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -100
+material = SubResource("ShaderMaterial_kv8mn")
+position = Vector2(1231.11, 324.07)
+scale = Vector2(0.792643, 0.826531)
+texture = ExtResource("2_2iy26")
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rif6e")
+}
+speed_scale = 0.05
+
+[node name="Panel" type="Panel" parent="."]
+z_index = -8
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -403.742
+offset_top = -266.775
+offset_right = 403.742
+offset_bottom = 266.775
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_e6vpq")
+
+[node name="MainMenu" type="Button" parent="."]
+light_mask = 3
+visibility_layer = 3
+texture_filter = 6
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = 168.72
+offset_right = 90.0
+offset_bottom = 228.72
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_1sggn")
+text = "Main menu"
+metadata/_edit_lock_ = true
+
+[node name="Option" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.5
+offset_top = -222.975
+offset_right = 112.5
+offset_bottom = -166.84
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Option"
+horizontal_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Audio" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -140.0
+offset_right = -96.26
+offset_bottom = -85.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.905, 0.905)
+theme_override_font_sizes/font_size = 40
+text = "Audio:"
+horizontal_alignment = 1
+
+[node name="Audio2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -408.0
+offset_top = -68.0
+offset_right = -184.26
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.84, 0.84)
+theme_override_font_sizes/font_size = 40
+text = "Master"
+horizontal_alignment = 1
+
+[node name="Audio3" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -416.0
+offset_top = -12.0
+offset_right = -192.26
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.84, 0.84)
+theme_override_font_sizes/font_size = 40
+text = "Music"
+horizontal_alignment = 1
+
+[node name="Audio4" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -392.0
+offset_top = 44.0
+offset_right = -178.0
+offset_bottom = 99.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.84, 0.84)
+theme_override_font_sizes/font_size = 40
+text = "Pickable"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -44.0
+offset_right = 478.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.75, 0.75)
+theme = SubResource("Theme_uon5e")
+min_value = 0.001
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="HSlider2" type="HSlider" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = 7.505
+offset_right = 478.0
+offset_bottom = 23.505
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.75, 0.75)
+theme = SubResource("Theme_uon5e")
+min_value = 0.001
+max_value = 0.398
+step = 0.01
+value = 0.398
+
+[node name="HSlider3" type="HSlider" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = 60.0
+offset_right = 478.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.75, 0.75)
+theme = SubResource("Theme_uon5e")
+min_value = 0.001
+max_value = 0.451
+step = 0.01
+value = 0.451
+
+[connection signal="pressed" from="MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="HSlider2" to="." method="_on_h_slider_2_value_changed"]
+[connection signal="value_changed" from="HSlider3" to="." method="_on_h_slider_3_value_changed"]

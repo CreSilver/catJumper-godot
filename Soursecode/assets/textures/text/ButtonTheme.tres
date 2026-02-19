@@ -1,0 +1,38 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://bvgxdaxpba512"]
+
+[ext_resource type="StyleBox" uid="uid://ddi3rqvr2lsi0" path="res://assets/textures/text/new_style_box_flat.tres" id="1_dqss2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f37u6"]
+bg_color = Color(0.628458, 0.240754, 0.489766, 0.74902)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 0.560784)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_43gys"]
+bg_color = Color(0.468686, 0.0344611, 0.376462, 0.498039)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_size = 5
+anti_aliasing_size = 2.514
+
+[resource]
+Button/font_sizes/font_size = 16
+Button/styles/focus = SubResource("StyleBoxFlat_f37u6")
+Button/styles/hover = ExtResource("1_dqss2")
+Button/styles/normal = SubResource("StyleBoxFlat_43gys")
+Button/styles/pressed = ExtResource("1_dqss2")

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://mlostr3rd0ly"]
+
+[ext_resource type="Script" uid="uid://bvy1h1e05oi2f" path="res://skripts/fullscreen.gd" id="1_qdv83"]
+
+[node name="fullscreen" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_qdv83")

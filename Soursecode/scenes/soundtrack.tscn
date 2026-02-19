@@ -1,0 +1,28 @@
+[gd_scene load_steps=9 format=3 uid="uid://dfeinn42y70yd"]
+
+[ext_resource type="Script" uid="uid://dv2r4qrf64v7x" path="res://skripts/soundtrack.gd" id="1_i5wvw"]
+[ext_resource type="AudioStream" uid="uid://djtqkricrp0fs" path="res://assets/audio/soundtrack/dark-crime-atmosphere-for-films-165987.mp3" id="1_ugpcd"]
+[ext_resource type="AudioStream" uid="uid://q6ttkbrmr1l2" path="res://assets/audio/soundtrack/departure-161054.mp3" id="2_i5wvw"]
+[ext_resource type="AudioStream" uid="uid://cdo7gek57ft55" path="res://assets/audio/soundtrack/echoes-of-anxiety-161937.mp3" id="3_bmisw"]
+[ext_resource type="AudioStream" uid="uid://cpjqbry5cvi76" path="res://assets/audio/soundtrack/horror-background-atmosphere-06-199279.mp3" id="4_p1sok"]
+[ext_resource type="AudioStream" uid="uid://cuma1cxq133ca" path="res://assets/audio/soundtrack/pad-a-bleak-but-hopeful-futuristic-background-258932.mp3" id="5_mn3ot"]
+[ext_resource type="AudioStream" uid="uid://d2dsm4e6c7qr8" path="res://assets/audio/soundtrack/pad-from-stern-to-hopeful-background-288199.mp3" id="6_4bqpg"]
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_4kuqy"]
+fade_time = 1.0
+stream_count = 6
+stream_0 = ExtResource("1_ugpcd")
+stream_1 = ExtResource("2_i5wvw")
+stream_2 = ExtResource("3_bmisw")
+stream_3 = ExtResource("4_p1sok")
+stream_4 = ExtResource("5_mn3ot")
+stream_5 = ExtResource("6_4bqpg")
+
+[node name="Soundtrack" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_i5wvw")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamPlaylist_4kuqy")
+autoplay = true
+bus = &"Soundtrack"
