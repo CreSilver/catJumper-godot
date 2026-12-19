@@ -1,32 +1,42 @@
-[gd_scene load_steps=13 format=3 uid="uid://dd6j0hdecid7q"]
+[gd_scene format=3 uid="uid://dd6j0hdecid7q"]
 
 [ext_resource type="Script" uid="uid://bqhcpa4s3rrua" path="res://skripts/npc.gd" id="1_7n8xq"]
 [ext_resource type="Texture2D" uid="uid://ceygamyarm51h" path="res://assets/textures/npc/Skeleton_Without_VFX/Skeleton_01_White_Walk.png" id="1_rv78h"]
 [ext_resource type="Texture2D" uid="uid://cx7n0vhe8w6uv" path="res://assets/textures/npc/Skeleton_Without_VFX/Skeleton_01_White_Idle.png" id="2_7n8xq"]
-[ext_resource type="Texture2D" uid="uid://nk4ebtxwk3yq" path="res://assets/textures/npc/Skeleton_Without_VFX/Skeleton_01_White_Attack1.png" id="3_4wlns"]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rv78h"]
-radius = 4.12162
-height = 28.6349
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4wlns"]
-radius = 16.0
-height = 46.0
+radius = 18.972332
+height = 57.889328
 
-[sub_resource type="Animation" id="Animation_tl2vt"]
-resource_name = "walk"
+[sub_resource type="Animation" id="Animation_sptji"]
+length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("walk:frame")
+tracks/0/path = NodePath("idle:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+"values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("walk:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_0tygy"]
+resource_name = "attack"
 
 [sub_resource type="Animation" id="Animation_hwkja"]
 resource_name = "idle"
@@ -44,58 +54,19 @@ tracks/0/keys = {
 "values": [0, 1, 2, 3, 4, 7, 6]
 }
 
-[sub_resource type="Animation" id="Animation_0tygy"]
-resource_name = "attack"
+[sub_resource type="Animation" id="Animation_tl2vt"]
+resource_name = "walk"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("attack:frame")
+tracks/0/path = NodePath("walk:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
-}
-
-[sub_resource type="Animation" id="Animation_sptji"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("attack:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("idle:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("walk:frame")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_v4e37"]
@@ -109,64 +80,51 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1h837"]
 size = Vector2(23, 46)
 
-[node name="NPC" type="CharacterBody2D" groups=["NPC"]]
+[node name="NPC" type="CharacterBody2D" unique_id=1187178433 groups=["NPC"]]
 scale = Vector2(1.265, 1.265)
 script = ExtResource("1_7n8xq")
 
-[node name="AttackHitBox" type="Area2D" parent="." groups=["NPC"]]
+[node name="AttackHitBox" type="Area2D" parent="." unique_id=1727570888 groups=["NPC"]]
 collision_layer = 4
 collision_mask = 4
 
-[node name="right" type="CollisionShape2D" parent="AttackHitBox" groups=["NPC"]]
-position = Vector2(33, -5)
-rotation = 1.35263
-shape = SubResource("CapsuleShape2D_rv78h")
-
-[node name="left" type="CollisionShape2D" parent="AttackHitBox" groups=["NPC"]]
-position = Vector2(-33, -4)
-rotation = -1.35263
-shape = SubResource("CapsuleShape2D_rv78h")
-
-[node name="center" type="CollisionShape2D" parent="AttackHitBox" groups=["NPC"]]
+[node name="center" type="CollisionShape2D" parent="AttackHitBox" unique_id=1996298485 groups=["NPC"]]
 position = Vector2(0, 9)
 shape = SubResource("CapsuleShape2D_4wlns")
 
-[node name="Textures" type="CanvasGroup" parent="."]
+[node name="Textures" type="CanvasGroup" parent="." unique_id=1355131660]
 
-[node name="walk" type="Sprite2D" parent="Textures"]
+[node name="walk" type="Sprite2D" parent="Textures" unique_id=1752524558]
 texture_filter = 1
 texture = ExtResource("1_rv78h")
 hframes = 10
 
-[node name="idle" type="Sprite2D" parent="Textures"]
+[node name="idle" type="Sprite2D" parent="Textures" unique_id=1979906989]
 texture_filter = 1
 texture = ExtResource("2_7n8xq")
 hframes = 8
 
-[node name="attack" type="Sprite2D" parent="Textures"]
-texture_filter = 1
-texture = ExtResource("3_4wlns")
-hframes = 10
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Textures" unique_id=382469996]
+libraries/ = SubResource("AnimationLibrary_v4e37")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Textures"]
-libraries = {
-&"": SubResource("AnimationLibrary_v4e37")
-}
-
-[node name="HitBox" type="CollisionShape2D" parent="." groups=["NPC"]]
+[node name="HitBox" type="CollisionShape2D" parent="." unique_id=1307972252 groups=["NPC"]]
 position = Vector2(0, 9)
 shape = SubResource("RectangleShape2D_1h837")
 
-[node name="Detect_floor_center" type="RayCast2D" parent="."]
-visible = false
-position = Vector2(0, 12.51)
-scale = Vector2(3.84, 0.61)
-target_position = Vector2(0, 37.9447)
-
-[node name="Detect_floor_right" type="RayCast2D" parent="."]
+[node name="Detect_floor_right" type="RayCast2D" parent="." unique_id=486904862]
 position = Vector2(16.775, 0)
 target_position = Vector2(0, 37.9447)
 
-[node name="Detect_floor_left" type="RayCast2D" parent="."]
+[node name="Detect_floor_left" type="RayCast2D" parent="." unique_id=1749333675]
 position = Vector2(-16.78, 0)
 target_position = Vector2(0, 37.9447)
+
+[node name="Right_player_detection" type="RayCast2D" parent="." unique_id=852175619]
+position = Vector2(0, 9.000001)
+scale = Vector2(1, 7.095)
+target_position = Vector2(107.50989, -0.3771516)
+
+[node name="Left_player_detection" type="RayCast2D" parent="." unique_id=943601679]
+position = Vector2(0, 9.000001)
+scale = Vector2(1, 7.095)
+target_position = Vector2(-107.50989, -0.3771516)

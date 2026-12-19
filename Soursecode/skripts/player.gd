@@ -6,50 +6,58 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -500.0
 
 #variables
-var score_conter = 0
+var score_conter:int = 0
+var menu_stopper = false
+#DECLARATION END
+
 
 
 #FUNCTIONS
 # start function
 func _ready() -> void:
 	$end_of_level.visible = false
-	
 	if has_node("MenuStopper"):
 		$UI.visible = false
 	else:
 		$UI.visible = true
-		var end_of_level = preload("res://scenes/end_of_level_menu.tscn")
+	$UI/you_are_dead.visible = false
+	$UI/you_are_dead.layer = -1000
 
 func _process(_delta: float) -> void:
-	GameState.player_score = score_conter
+	GameState.player.score = score_conter
 
 
 
 # movement
 func _physics_process(delta: float) -> void:
-	_animation()
+	if(GameState.player.life > 0 || has_node("MenuStopper")):
+		# Add the gravity.
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+
+		# JUMP
+		if Input.is_action_just_pressed("jump") and is_on_floor():
+			velocity.y = JUMP_VELOCITY
+
+		# MOVEMENT
+		var direction := Input.get_axis("left", "right")
+		if direction:
+			velocity.x = direction * SPEED
+		else:
+			velocity.x = move_toward(velocity.x, 0, SPEED)
+		
+		_animation()
 	
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	# JUMP.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# MOVEMENT
-	var direction := Input.get_axis("left", "right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-
+	# Life
+	if(!has_node("MenuStopper")):
+		_life_manager()
+	
 	move_and_slide()
 
 
+
 # animations
-func _animation():
-	
+func _animation() -> void:
 	if is_on_floor():
 		$Textures/Jump.visible = false
 		$Textures/Fall.visible = false
@@ -59,6 +67,7 @@ func _animation():
 			$Textures/Idle.visible = true
 		else:
 			$Textures/Idle.visible = false
+			
 		if velocity.x > 0: #RUN ANIMATION
 			$AnimationPlayer.play("Run")
 			$Textures/Run.visible = true
@@ -71,8 +80,7 @@ func _animation():
 			$Textures/Idle.flip_h = true
 		else:
 			$Textures/Run.visible = false
-
-
+			
 	if not is_on_floor():
 		$Textures/Idle.visible = false
 		$Textures/Run.visible = false
@@ -106,28 +114,74 @@ func _animation():
 			$Textures/Fall.visible = false
 
 
-# coin picker
+
+# Life management
+func _life_manager() -> void:
+	if(GameState.player.life > 4 || GameState.player.life < 0):
+		print("Incorect number of lifes. You are a dead now :).")
+		GameState.player.life = 0
+	
+	_heart_textures(GameState.player.life)
+	
+	if(GameState.player.life == 0):
+		_death_manager()
+
+func _heart_textures(num_of_lives:int) -> void:
+	var heard01 = $UI/life1
+	var heard02 = $UI/life2
+	var heard03 = $UI/life3
+	var heard04 = $UI/life4
+	
+	match num_of_lives:
+		0:
+			heard01.visible = false
+			heard02.visible = false
+			heard03.visible = false
+			heard04.visible = false
+		1: 
+			heard01.visible = true
+			heard02.visible = false
+			heard03.visible = false
+			heard04.visible = false
+		2:
+			heard01.visible = true
+			heard02.visible = true
+			heard03.visible = false
+			heard04.visible = false
+		3:
+			heard01.visible = true
+			heard02.visible = true
+			heard03.visible = true
+			heard04.visible = false
+		4:
+			heard01.visible = true
+			heard02.visible = true
+			heard03.visible = true
+			heard04.visible = true
+
+func _death_manager() -> void:
+	$UI/you_are_dead.visible = true
+	$UI/you_are_dead.layer = 1000
+
+
+
+# score functions
 func _on_pick_up_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("coin"):
 		if area.is_in_group("silver"):
 			set_count(score_conter + 1)
-			
-		if area.is_in_group("gold"):
+		elif area.is_in_group("gold"):
 			set_count(score_conter + 2)
-			
-		if area.is_in_group("red"):
+		elif area.is_in_group("red"):
 			set_count(score_conter + 3)
-		
-		#print(score_conter)
 		update_score_text()
 		
-	
 	if area.is_in_group("level_end"):
 		$end_of_level.visible = true
-		
+	
+	if area.is_in_group("NPC"):
+		GameState.player.life -= 1
 
-
-# score functions
 func set_count(new_score:int) -> void:
 	score_conter = new_score
 

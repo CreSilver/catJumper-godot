@@ -1,7 +1,5 @@
 extends Control
 
-
-
 func _ready() -> void:
 	$Terrain/AnimationPlayer.get_animation("fountain").loop_mode = Animation.LOOP_LINEAR
 	$Terrain/AnimationPlayer.play("fountain")

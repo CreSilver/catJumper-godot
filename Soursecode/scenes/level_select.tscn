@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bs8r1iiwdawym"]
+[gd_scene format=3 uid="uid://bs8r1iiwdawym"]
 
 [ext_resource type="Shader" uid="uid://b5rljah6e6oww" path="res://shaders/blur.tres" id="1_p0wlc"]
 [ext_resource type="Script" uid="uid://bj06fsks6dr64" path="res://skripts/level_select.gd" id="1_rif6e"]
@@ -47,7 +47,7 @@ _data = {
 &"background_move": SubResource("Animation_p0wlc")
 }
 
-[node name="LevelSelect" type="Control"]
+[node name="LevelSelect" type="Control" unique_id=487934133]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,7 +56,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rif6e")
 
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Background" type="Sprite2D" parent="." unique_id=636774282]
 z_index = -100
 material = SubResource("ShaderMaterial_rif6e")
 position = Vector2(1231.11, 324.07)
@@ -64,13 +64,11 @@ scale = Vector2(0.792643, 0.826531)
 texture = ExtResource("2_2epne")
 metadata/_edit_lock_ = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_rif6e")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=789121823]
+libraries/ = SubResource("AnimationLibrary_rif6e")
 speed_scale = 0.05
 
-[node name="BackToMenu" type="Button" parent="."]
+[node name="BackToMenu" type="Button" parent="." unique_id=937585529]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -87,7 +85,7 @@ theme = ExtResource("3_2epne")
 text = "Back to menu"
 metadata/_edit_lock_ = true
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=468591572]
 z_index = -8
 z_as_relative = false
 layout_mode = 0
@@ -97,7 +95,7 @@ offset_right = 396.0
 offset_bottom = 399.925
 theme = ExtResource("5_chg43")
 
-[node name="L1" type="Label" parent="Panel"]
+[node name="L1" type="Label" parent="Panel" unique_id=1674622465]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -110,7 +108,7 @@ text = "Your best score: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Level1" type="Button" parent="Panel"]
+[node name="Level1" type="Button" parent="Panel" unique_id=560062207]
 top_level = true
 z_index = 4
 layout_mode = 1
@@ -128,7 +126,7 @@ grow_vertical = 2
 theme = ExtResource("3_2epne")
 text = "Level 1"
 
-[node name="Panel2" type="Panel" parent="."]
+[node name="Panel2" type="Panel" parent="." unique_id=41115825]
 z_index = -2
 layout_mode = 0
 offset_left = 456.0
@@ -137,7 +135,7 @@ offset_right = 696.0
 offset_bottom = 399.925
 theme = ExtResource("5_chg43")
 
-[node name="Level2" type="Button" parent="Panel2"]
+[node name="Level2" type="Button" parent="Panel2" unique_id=1356533417]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -154,7 +152,7 @@ theme = ExtResource("3_2epne")
 disabled = true
 text = "Level 2"
 
-[node name="L2" type="Label" parent="Panel2"]
+[node name="L2" type="Label" parent="Panel2" unique_id=437341051]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -167,7 +165,7 @@ text = "Your best score: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Panel3" type="Panel" parent="."]
+[node name="Panel3" type="Panel" parent="." unique_id=623857715]
 z_index = -2
 layout_mode = 0
 offset_left = 756.0
@@ -176,7 +174,7 @@ offset_right = 996.0
 offset_bottom = 399.925
 theme = ExtResource("5_chg43")
 
-[node name="Level3" type="Button" parent="Panel3"]
+[node name="Level3" type="Button" parent="Panel3" unique_id=753480050]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -193,7 +191,7 @@ theme = ExtResource("3_2epne")
 disabled = true
 text = "Level 3"
 
-[node name="L3" type="Label" parent="Panel3"]
+[node name="L3" type="Label" parent="Panel3" unique_id=1188014813]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -206,7 +204,7 @@ text = "Your best score: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=339375194]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5

@@ -1,10 +1,12 @@
 extends Node2D
 
+
 var fullscreen_action: String = "toggle_fullscreen"
 
 
 func _ready():
 	DisplayServer.window_set_mode(_load_fullscreen_mode())
+
 
 func _process(_delta):
 	if Input.is_action_just_pressed(fullscreen_action):
@@ -22,6 +24,7 @@ func _load_fullscreen_mode() -> int:
 		var saved := save_file.get_line()
 		return int(saved)
 	return DisplayServer.WINDOW_MODE_WINDOWED
+
 
 func _update_fullscreen_mode(mode: int):
 	DisplayServer.window_set_mode(mode)

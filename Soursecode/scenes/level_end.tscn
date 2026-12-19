@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dy07ru0t23svu"]
+[gd_scene format=3 uid="uid://dy07ru0t23svu"]
 
 [ext_resource type="Texture2D" uid="uid://cr1iq7018c7bg" path="res://assets/textures/level_end/flag animation.png" id="1_07sjm"]
 [ext_resource type="Script" uid="uid://dw3exx5m4bs1q" path="res://skripts/level_end.gd" id="1_jgevt"]
@@ -41,44 +41,30 @@ _data = {
 &"flag": SubResource("Animation_8dmmi")
 }
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jgevt"]
-radius = 17.0
-height = 92.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8dmmi"]
-size = Vector2(48.8889, 85.3333)
-
-[node name="level_end" type="Node2D"]
+[node name="level_end" type="Node2D" unique_id=845672192]
 scale = Vector2(2.25, 2.25)
 script = ExtResource("1_jgevt")
 
-[node name="flag" type="Sprite2D" parent="."]
+[node name="flag" type="Sprite2D" parent="." unique_id=1783707635]
 texture_filter = 1
 position = Vector2(32, -21.3333)
 scale = Vector2(1.5, 1.75)
 texture = ExtResource("1_07sjm")
 hframes = 5
 
-[node name="rock" type="Sprite2D" parent="."]
+[node name="rock" type="Sprite2D" parent="." unique_id=1942794311]
 texture_filter = 1
 position = Vector2(-3, 28)
 texture = ExtResource("2_jgevt")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_gbkx2")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1894566497]
+libraries/ = SubResource("AnimationLibrary_gbkx2")
 speed_scale = 0.75
 
-[node name="finish_colision" type="Area2D" parent="." groups=["level_end"]]
+[node name="finish_colision" type="Area2D" parent="." unique_id=1646428225 groups=["level_end"]]
 collision_layer = 2
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="finish_colision"]
-position = Vector2(-0.888889, 26.2222)
-rotation = 1.5708
-shape = SubResource("CapsuleShape2D_jgevt")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="finish_colision"]
-position = Vector2(18.2222, -18.6667)
-shape = SubResource("RectangleShape2D_8dmmi")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="finish_colision" unique_id=261390870]
+position = Vector2(0, 28.444445)
+polygon = PackedVector2Array(-40.444447, 11.555555, -21.333334, -3.5555553, -21.333334, -14.222222, -10.666667, -21.333334, -3.5555556, -21.333334, -3.5555556, -85.333336, 0, -88.88889, 5.3333335, -84.88889, 5.3333335, -80, 3.5555556, -78.22222, 40, -80.88889, 37.333332, -67.55556, 38.22222, -55.11111, 42.666668, -49.77778, 39.11111, -46.22222, 21.333334, -46.22222, 14.222222, -53.333336, 10.666667, -53.333336, 9.333333, -50.22222, 3.5555556, -49.77778, 4, -7.5555553, 16.444445, -7.5555553, 21.333334, 7.1111126, 26.222223, 5.333334, 32, 5.333334, 35.555557, 10.666666, 35.555557, 17.777777, -42.666668, 17.777777)

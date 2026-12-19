@@ -8,12 +8,16 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Cat Jumper"
 config/description="Simple platform game with cat"
 run/main_scene="uid://2jpjs17t7kob"
-config/features=PackedStringArray("4.5", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -21,6 +25,7 @@ config/icon="res://icon.svg"
 Soundtrack="*res://scenes/soundtrack.tscn"
 Fullscreen="*res://scenes/fullscreen.tscn"
 GameState="*res://skripts/game_state.gd"
+GameData="*uid://botw55n6sqvmk"
 
 [display]
 
@@ -34,6 +39,10 @@ project/assembly_name="Cat Jumper"
 [editor_plugins]
 
 enabled=PackedStringArray()
+
+[gui]
+
+theme/custom_font="uid://cq3ixsy6i1blb"
 
 [input]
 

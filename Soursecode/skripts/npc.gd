@@ -1,22 +1,26 @@
 extends CharacterBody2D
 
 #DECLARATION
-# Constatn
-const SPEED = 300.0
-# Floor detect
-@onready var floor_right_detect = $Detect_floor_right
-@onready var floor_left_detect = $Detect_floor_left
+# Detection
+  # floor
+@onready var floor_r_det = $Detect_floor_right
+@onready var floor_l_det = $Detect_floor_left
+var floor_det = 0b00 # 1x left; x1 right; 11 left right
+  # player
+@onready var player_r_det = $Right_player_detection
+@onready var player_l_det = $Left_player_detection
+var enemy_det = 0 # 0 = not; 1 = right; 2 = left 
+
 # Timer
-var timer: Timer
-var timeout_existence = false
+var timer:Timer
+var timeout_existence:bool = false
 var random_walk_select = randi() % 2
-# NPC state
-var wait_state = 3
-var state_walk_right = false
-var state_walk_left = false
-var state_idle = false
-var state_attack = false
-var state_see_player = false
+
+# Movement
+var SPEED = 300.0
+var state_wait:int = 0
+var state_move:int = 0 # 0 = idle; 1 = right; 2 = left 
+var can_move: bool = true
 #DECLARATION END
 
 
@@ -30,114 +34,134 @@ func _physics_process(delta: float):
 		velocity += get_gravity() * delta
 	
 	if is_on_floor():
-		_npc_ai(delta)
-		_floor_detect()
+		_floor_detection()
+		_enemy_detection()
+		_direction_changer()
+		_animation()
+		_walking(delta)
+		#DEBUG()
 		
-		if wait_state <= 0:
-			velocity.x = 0
+		if state_wait <= 0:
+			state_move = 0
+			_wait_timer()
 	
 	move_and_slide()
 
 
-func _npc_ai(delta):
+# Movement
+func _walking(delta) -> void:
+	var speed_formula_alone = (SPEED * delta * 12)
+	var speed_formula_enemy = (SPEED * delta * 12) + 40
 	
-	if velocity.x == 0:
-		state_idle = true
-	else:
-		state_idle = false
-	if velocity.x > 1 and not velocity.x == 0:
-		state_walk_right = true
-	else:
-		state_walk_right = false 
-	if velocity.x < 1 and not velocity.x == 0:
-		state_walk_left = true
-	else:
-		state_walk_left = false
-	
-	if state_idle:
-		_animation()
-		var random_time = randf_range(3.0, 6.0)
-		
-		timer = Timer.new()
-		add_child(timer)
-		timer.one_shot = true
-		timer.wait_time = random_time
-		timer.connect("timeout", Callable(self, "_on_timer_timeout"))
-		timeout_existence = true
-
-		timer.start()
-		
-	elif state_walk_right and not velocity.x == 0:
-		_animation()
-		velocity.x = SPEED * delta * 12
-	elif state_walk_left and not velocity.x == 0:
-		_animation()
-		velocity.x = -SPEED * delta * 12
+	if(can_move):
+		match state_move:
+			0: velocity.x = 0
+			1: # right
+				if(floor_det & 0b01) == 0: 
+					state_move = 2
+					state_wait -= 1
+				else:
+					if(velocity.x < speed_formula_alone): velocity.x += 20
+					else: 
+						if(enemy_det > 0): velocity.x = speed_formula_enemy
+						else: velocity.x = speed_formula_alone 
+			2: # left
+				if(floor_det & 0b10) == 0: 
+					state_move = 1
+					state_wait -= 1
+				else:
+					if(velocity.x > -speed_formula_alone): velocity.x -= 20
+					else: 
+						if(enemy_det > 0): velocity.x = -speed_formula_enemy
+						else: velocity.x = -speed_formula_alone 
+	else: 
+		velocity.x = 0
+		state_move = 0
+		state_wait = 0
 
 
+# Animations
+func _animation() -> void:
+	match state_move:
+		0: # idle
+			$Textures/walk.visible = false
+			$Textures/idle.visible = true
+			$Textures/AnimationPlayer.play("idle")
+		1: # right
+			$Textures/walk.visible = true
+			$Textures/idle.visible = false
+			$Textures/walk.flip_h = false
+			$Textures/idle.flip_h = false
+			$Textures/AnimationPlayer.play("walk")
+		2: # left
+			$Textures/walk.visible = true
+			$Textures/idle.visible = false
+			$Textures/walk.flip_h = true
+			$Textures/idle.flip_h = true
+			$Textures/AnimationPlayer.play("walk")
+
+
+# Detection
+func _floor_detection() -> void:
+	floor_det = 0
+	if(floor_r_det.is_colliding()): floor_det += 0b01
+	if(floor_l_det.is_colliding()): floor_det += 0b10
+
+func _enemy_detection() -> void:
+	if(player_r_det.is_colliding() && player_r_det.get_collider().is_in_group("player")): enemy_det = 1
+	elif(player_l_det.is_colliding() && player_l_det.get_collider().is_in_group("player")): enemy_det = 2
+	else: enemy_det = 0
+
+
+# Direction
+func _direction_changer() -> void:
+	if(enemy_det != 0):
+		if(enemy_det == 1): 
+			state_move = 1
+			if(floor_det & 0b01): can_move = true
+			else: can_move = false
+		else: 
+			state_move = 2
+			if(floor_det & 0b10): can_move = true
+			else: can_move = false
+	else:
+		can_move = true
+
+
+# Timer
 func _on_timer_timeout():
-	if wait_state <= 3:
-		wait_state += 2
-	timer.stop()
-	if timeout_existence:
+	if(enemy_det == 0):
+		if state_wait <= 3:
+			state_wait  += 5
+		timer.stop()
+		if timeout_existence:
+			timeout_existence = false
+			_timer_walk()
+	else:
+		timer.stop()
 		timeout_existence = false
-		_timer_walk()
-
+	timer.queue_free()
+	timer = null
 
 func _timer_walk() -> void:
-	if random_walk_select == 0:
-		velocity.x = 60
-		state_walk_right = true
-	else:
-		state_walk_left = true
-		velocity.x = -60
+	if random_walk_select == 0: state_move = 1
+	else: state_move = 2
 
-
-
-func _animation() -> void:
-	if state_walk_right:
-		$Textures/walk.visible = true
-		$Textures/idle.visible = false
-		$Textures/walk.flip_h = false
-		$Textures/idle.flip_h = false
-		$Textures/attack.flip_h = false
-		$Textures/AnimationPlayer.play("walk")
-	elif state_walk_left:
-		$Textures/walk.visible = true
-		$Textures/idle.visible = false
-		$Textures/walk.flip_h = true
-		$Textures/idle.flip_h = true
-		$Textures/attack.flip_h = true
-		$Textures/AnimationPlayer.play("walk")
-	else:
-		$Textures/walk.visible = false
-	
-	
-	if state_idle:
-		$Textures/idle.visible = true
-		$Textures/AnimationPlayer.play("idle")
-	else:
-		$Textures/idle.visible = false
-		
-	if state_attack:
-		$Textures/attack.visible = true
-		$Textures/AnimationPlayer.play("attack")
-	else:
-		$Textures/attack.visible = false
-
-
-func _floor_detect():
-	print(wait_state)
-	if state_idle and wait_state == 0:
+func _wait_timer() -> void:
+	if(enemy_det == 0):
 		velocity.x = 0
-	elif wait_state < 0:
-		wait_state = 0
-	
-	
-	if not floor_right_detect.is_colliding():
-		velocity.x = -60
-		wait_state = wait_state - 1
-		
-	elif not floor_left_detect.is_colliding():
-		velocity.x = 60
-		wait_state = wait_state - 1
+		var random_time = randf_range(3.0, 6.0)
+		if(timer == null):
+			timer = Timer.new()
+			add_child(timer)
+			timer.one_shot = true
+			timer.wait_time = random_time
+			timer.connect("timeout", Callable(self, "_on_timer_timeout"))
+			timeout_existence = true
+			timer.start()
+
+func DEBUG() -> void:
+	var timeri = "no"
+	if(timeout_existence): timeri = "Yes"
+	var text = "floor: " + str(floor_det) + " | move: " + str(state_move) + " | wait: " + str(state_wait) + " | enemy: " + str(enemy_det)
+	print(text)
