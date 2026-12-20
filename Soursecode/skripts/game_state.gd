@@ -47,7 +47,6 @@ func _load():
 		var file = FileAccess.open(save_path, FileAccess.READ)
 		print("Saved data found. Data is now loading from save file into memory.")
 		
-		# Loading variables from file
 		data.best_score_l01 = file.get_var(data.best_score_l01)
 		data.best_score_l02 = file.get_var(data.best_score_l02)
 		data.best_score_l03 = file.get_var(data.best_score_l03)
@@ -55,10 +54,9 @@ func _load():
 		data.audio_bus2 = file.get_var(data.audio_bus2)
 		data.audio_bus3 = file.get_var(data.audio_bus3)
 		
-		# Set audio value to saved value
 		AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), linear_to_db(data.audio_bus1))
 		AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Soundtrack"), linear_to_db(data.audio_bus2))
-		AudioServer.set_bus_volume_db(AudioServer.get_bus_index("PickupItems"), linear_to_db(data.audio_bus3))
+		AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Effect"), linear_to_db(data.audio_bus3))
 	else:
 		print("No save data found")
 		_save_data()

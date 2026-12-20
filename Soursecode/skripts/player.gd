@@ -7,7 +7,7 @@ const JUMP_VELOCITY = -500.0
 
 #variables
 var score_conter:int = 0
-var menu_stopper = false
+var current_hp:int
 #DECLARATION END
 
 
@@ -15,13 +15,14 @@ var menu_stopper = false
 #FUNCTIONS
 # start function
 func _ready() -> void:
+	current_hp = GameState.player.life
 	$end_of_level.visible = false
-	if has_node("MenuStopper"):
+	if (has_node("MenuStopper")):
 		$UI.visible = false
 	else:
 		$UI.visible = true
-	$UI/you_are_dead.visible = false
-	$UI/you_are_dead.layer = -1000
+	$you_are_dead.visible = false
+	$you_are_dead.layer = -1000
 
 func _process(_delta: float) -> void:
 	GameState.player.score = score_conter
@@ -121,10 +122,9 @@ func _life_manager() -> void:
 		print("Incorect number of lifes. You are a dead now :).")
 		GameState.player.life = 0
 	
+	_hit_checker()
 	_heart_textures(GameState.player.life)
-	
-	if(GameState.player.life == 0):
-		_death_manager()
+	if(GameState.player.life == 0): _death_manager()
 
 func _heart_textures(num_of_lives:int) -> void:
 	var heard01 = $UI/life1
@@ -160,8 +160,19 @@ func _heart_textures(num_of_lives:int) -> void:
 			heard04.visible = true
 
 func _death_manager() -> void:
-	$UI/you_are_dead.visible = true
-	$UI/you_are_dead.layer = 1000
+	$you_are_dead.visible = true
+	$UI.visible = false
+	$you_are_dead.layer = 1000
+
+func _hit_checker() -> void:
+	var HitAnim = $HitAnimation
+	if(current_hp != GameState.player.life):
+		HitAnim.play("Dead") # Correct name should be hit, BUT i am to lazy to change it
+		current_hp = GameState.player.life
+		$PickUpArea/CollisionShape2D.disabled = true
+		$AudioStreamPlayer2D.play()
+	if(!HitAnim.is_playing()):
+		$PickUpArea/CollisionShape2D.disabled = false
 
 
 

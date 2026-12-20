@@ -77,6 +77,9 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.486239, 0)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8gd2"]
+size = Vector2(162.5, 20)
+
 [node name="MainMenu" type="Control" unique_id=750544693]
 layout_mode = 3
 anchors_preset = 15
@@ -179,7 +182,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.6, 0.6)
 theme_override_font_sizes/font_size = 40
-text = "0.0.2.0"
+text = "0.0.2.1"
 
 [node name="Background" type="CanvasGroup" parent="." unique_id=1159083048]
 
@@ -311,6 +314,26 @@ position = Vector2(177, 575.313)
 scale = Vector2(1.1875, 0.822265)
 energy = 0.5
 texture = SubResource("GradientTexture2D_j7ex8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Terrain" unique_id=1635344729]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/StaticBody2D" unique_id=692532891]
+z_as_relative = false
+position = Vector2(573, 303)
+shape = SubResource("RectangleShape2D_a8gd2")
+one_way_collision = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Terrain/StaticBody2D" unique_id=976978697]
+z_as_relative = false
+position = Vector2(573, 398)
+shape = SubResource("RectangleShape2D_a8gd2")
+one_way_collision = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Terrain/StaticBody2D" unique_id=2130896585]
+z_as_relative = false
+position = Vector2(573, 492)
+shape = SubResource("RectangleShape2D_a8gd2")
+one_way_collision = true
 
 [node name="NPC" parent="." unique_id=1832324348 instance=ExtResource("18_a8gd2")]
 position = Vector2(1008, 427)

@@ -3,13 +3,12 @@ extends Control
 
 var bus_index_master = AudioServer.get_bus_index("Master")
 var bus_index_music = AudioServer.get_bus_index("Soundtrack")
-var bus_index_picable = AudioServer.get_bus_index("PickupItems")
+var bus_index_effect = AudioServer.get_bus_index("Effect")
 
 
 func _ready() -> void:
 	$AnimationPlayer.get_animation("background_move").loop_mode = Animation.LOOP_LINEAR
 	$AnimationPlayer.play("background_move")
-	
 	$HSlider.value = GameState.data.audio_bus1
 	$HSlider2.value = GameState.data.audio_bus2
 	$HSlider3.value = GameState.data.audio_bus3
@@ -35,4 +34,4 @@ func _on_h_slider_2_value_changed(value: float) -> void:
 func _on_h_slider_3_value_changed(value: float) -> void:
 	var bus3_value = $HSlider3.value
 	GameState.data.audio_bus3 = bus3_value
-	AudioServer.set_bus_volume_db(bus_index_picable, linear_to_db(GameState.data.audio_bus3))
+	AudioServer.set_bus_volume_db(bus_index_effect, linear_to_db(GameState.data.audio_bus3))

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://d0u5i6vplrj2c"]
+[gd_scene format=3 uid="uid://d0u5i6vplrj2c"]
 
 [ext_resource type="Script" uid="uid://bugpfqpuf7ttk" path="res://skripts/coin.gd" id="1_y8xyw"]
 [ext_resource type="Texture2D" uid="uid://bwjt0asbpnvdr" path="res://assets/textures/coin/MonedaP.png" id="2_y8xyw"]
@@ -90,43 +90,39 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.486239, 0)
 
-[node name="coin_silver" type="Area2D" groups=["coin", "silver"]]
+[node name="coin_silver" type="Area2D" unique_id=1289273992 groups=["coin", "silver"]]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_y8xyw")
 
-[node name="Coin" type="Sprite2D" parent="."]
+[node name="Coin" type="Sprite2D" parent="." unique_id=2124808202]
 process_mode = 3
 texture_filter = 1
 texture = ExtResource("2_y8xyw")
 hframes = 5
 
-[node name="Animation01" type="AnimationPlayer" parent="."]
+[node name="Animation01" type="AnimationPlayer" parent="." unique_id=2055113221]
 process_mode = 3
-libraries = {
-&"": SubResource("AnimationLibrary_tjv6d")
-}
+libraries/ = SubResource("AnimationLibrary_tjv6d")
 
-[node name="Animation02" type="AnimationPlayer" parent="."]
+[node name="Animation02" type="AnimationPlayer" parent="." unique_id=2122091595]
 process_mode = 3
-libraries = {
-&"": SubResource("AnimationLibrary_008uo")
-}
+libraries/ = SubResource("AnimationLibrary_008uo")
 speed_scale = 0.5
 
-[node name="Hitbox" type="CollisionShape2D" parent="."]
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=492236784]
 shape = SubResource("CapsuleShape2D_tscuq")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=502020805]
 stream = ExtResource("3_ortlr")
 volume_db = 5.0
-bus = &"PickupItems"
+bus = &"Effect"
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1067102914]
 wait_time = 1.5
 one_shot = true
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2001632832]
 position = Vector2(0, 1)
 scale = Vector2(1, 0.9375)
 energy = 0.25
